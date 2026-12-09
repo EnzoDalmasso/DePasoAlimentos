@@ -197,7 +197,26 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapGet("/", () => Results.Ok("DePasoAlimentos API funcionando.")).AllowAnonymous();
-app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
+// Chequeo de salud: confirma que la API responde y que la base de datos contesta.
+// Devuelve 503 si la base no esta disponible (usado por el monitoreo programado).
+app.MapGet("/health", async (AppDbContext db, CancellationToken cancellationToken) =>
+{
+    try
+    {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(5));
+
+        var baseDisponible = await db.Database.CanConnectAsync(timeout.Token);
+
+        return baseDisponible
+            ? Results.Ok(new { status = "ok", database = "ok" })
+            : Results.Json(new { status = "degraded", database = "down" }, statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+    catch
+    {
+        return Results.Json(new { status = "degraded", database = "down" }, statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+}).AllowAnonymous();
 
 app.MapControllers();
 
