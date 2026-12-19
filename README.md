@@ -1,11 +1,31 @@
 # DePasoAlimentos
 
-Aplicación web full stack para un comercio de comidas congeladas y listas para cocinar. El cliente recorre el catálogo, arma su pedido y lo envía por WhatsApp para coordinar el retiro. El comercio administra productos, promociones, sugerencias y horarios desde un panel protegido.
-
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-336791)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
+
+**English** · [Español](#español)
+
+## English
+
+Full stack web application for a small shop that sells frozen and ready-to-cook food. Customers browse the catalog, build their order and send it through WhatsApp to arrange pickup. The shop manages products, promotions, meal suggestions and opening hours from an admin panel.
+
+**Main features**
+- Public catalog with category filters, promotions and meal suggestions.
+- Cart saved in the browser; the order is sent as a ready-made WhatsApp message with items, quantities and estimated total.
+- Weekly opening hours with up to two shifts per day, plus special days for holidays or closures.
+- Admin panel (`/admin`) with JWT login: create, edit and deactivate products and promotions, upload images to Supabase Storage and manage schedules.
+
+**Tech stack:** ASP.NET Core Web API (.NET 10), Entity Framework Core 10, PostgreSQL (Supabase), JWT, React 19, TypeScript, Vite, Tailwind CSS 4.
+
+> The complete documentation (setup, architecture and details) is in Spanish below.
+
+---
+
+## Español
+
+Aplicación web full stack para un comercio de comidas congeladas y listas para cocinar. El cliente recorre el catálogo, arma su pedido y lo envía por WhatsApp para coordinar el retiro. El comercio administra productos, promociones, sugerencias y horarios desde un panel protegido.
 
 ## Por qué existe
 
